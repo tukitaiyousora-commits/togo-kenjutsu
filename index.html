@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>統合剣術 | Integrated Sword Art</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ====== ベース ====== */
+    :root {
+      --bg-main: #050508;
+      --bg-alt: #101018;
+      --accent: #e0a22f;
+      --accent-soft: rgba(224,162,47,0.2);
+      --text-main: #f5f5f7;
+      --text-muted: #9a9ab0;
+      --border-soft: #262637;
+      --danger: #ff4b4b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: radial-gradient(circle at top, #181828 0, #050508 55%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ====== レイアウト共通 ====== */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 56px 0;
+      }
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    /* ====== ヘッダー / ナビ ====== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5,5,8,0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+    }
+
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .nav-logo span {
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), #ffdf9a);
+      transition: width 0.18s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: transparent;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        position: absolute;
+        inset: 56px 16px auto 16px;
+        background: #050508;
+        border-radius: 12px;
+        border: 1px solid var(--border-soft);
+        flex-direction: column;
+        padding: 12px 14px;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+    }
+
+    /* ====== ヒーロー ====== */
+    .hero {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      color: inherit;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(130deg, var(--accent), #ffdf9a);
+      color: #151515;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border-color: var(--border-soft);
+      background: rgba(17,17,26,0.7);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(35,35,50,0.9);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(8,8,15,0.9);
+      border: 1px solid var(--border-soft);
+      font-size: 0.75rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #242438 0, #050508 65%);
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(224,162,47,0.18), transparent 55%),
+        radial-gradient(circle at 100% 20%, rgba(255,255,255,0.06), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-diagram {
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .diagram-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .diagram-body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .diagram-block {
+      padding: 8px 9px;
+      border-radius: 8px;
+      background: rgba(6,6,12,0.8);
+      border: 1px solid rgba(224,162,47,0.28);
+    }
+
+    .diagram-label {
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2px;
+    }
+
+    .diagram-main {
+      font-size: 0.86rem;
+    }
+
+    .diagram-sub {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hero-card-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ====== 原理セクション ====== */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .principles-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .principle-card {
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-alt);
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .principle-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .principle-title {
+      font-size: 1rem;
+    }
+
+    .principle-body {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ====== 技法セクション ====== */
+    .techniques-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .techniques-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .techniques-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .technique-card {
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-alt);
+      padding: 14px 14px 18px;
+    }
+
+    .technique-name {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .technique-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .technique-body {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .technique-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(6,6,12,0.9);
+    }
+
+    /* ====== インストラクター ====== */
+    .instructor {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .instructor {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .instructor-card {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: radial-gradient(circle at top, #26263a 0, #050508 70%);
+      padding: 18px 18px 20px;
+    }
+
+    .instructor-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .instructor-name {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .instructor-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .instructor-body {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .instructor-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .instructor-list li {
+      margin-bottom: 4px;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .instructor-list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    /* ====== お問い合わせ ====== */
+    .contact-card {
+      max-width: 640px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-alt);
+      padding: 20px 18px 22px;
+    }
+
+    .contact-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-like {
+      flex: 1 1 180px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: #050508;
+    }
+
+    .contact-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ====== フッター ====== */
+    footer {
+      padding: 18px 0 26px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-small {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: #66667c;
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== ナビゲーション ====== -->
+  <header>
+    <div class="container nav">
+      <div class="nav-logo">
+        統合剣術 <span>Hokushin & Beyond</span>
+      </div>
+      <button class="nav-toggle" aria-label="メニュー">
+        ☰
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">概要</a>
+        <a href="#principles">原理</a>
+        <a href="#techniques">技法</a>
+        <a href="#instructor">指導者</a>
+        <a href="#contact">連絡</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====== ヒーロー ====== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">INTEGRATED SWORD ART</div>
+          <h1 class="hero-title">
+            黒の静寂から生まれる<br />
+            <span>「統合剣術」</span>の世界
+          </h1>
+          <p class="hero-copy">
+            北辰一刀流を軸に、骨盤操作・線の理論・心法・他流比較を横断して再構成した
+            個人研究系統です。<br />
+            試合偏重でも観念論でもない、「身体の線」と「心の線」を一致させることを目的とします。
+          </p>
+          <div class="hero-actions">
+            <a href="#principles" class="btn btn-primary">原理から読む</a>
+            <a href="#techniques" class="btn btn-ghost">技法の例を見る</a>
+          </div>
+          <p class="hero-meta">
+            ※ 本ページは研究メモ段階の紹介です。公的な流派認定や免許とは一切関係ありません。
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              大線・小線・芸術・心法 を一枚に統べる
+            </div>
+            <div class="hero-diagram">
+              <div class="diagram-title">統合剣術のレイヤー（大線 → 小線 → 芸術 → 心法）</div>
+              <div class="diagram-body">
+                <div class="diagram-block">
+                  <div class="diagram-label">大線</div>
+                  <div class="diagram-main">
+                    間合・軌道・構え
+                    <span class="diagram-sub">例：遠間からの切り落とし</span>
+                  </div>
+                </div>
+                <div class="diagram-block">
+                  <div class="diagram-label">小線</div>
+                  <div class="diagram-main">
+                    骨盤と軸の操作
+                    <span class="diagram-sub">縦・横・∞の骨盤操作</span>
+                  </div>
+                </div>
+                <div class="diagram-block">
+                  <div class="diagram-label">芸術</div>
+                  <div class="diagram-main">
+                    型・所作の美しさ
+                    <span class="diagram-sub">攻防が“絵”として完結する</span>
+                  </div>
+                </div>
+                <div class="diagram-block">
+                  <div class="diagram-label">心法</div>
+                  <div class="diagram-main">
+                    知行合一・一挺刀
+                    <span class="diagram-sub">打つ前に勝ちを決めない心</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="hero-card-note">
+              本ページでは、上記のレイヤーを「概念 → 操作 → 効果 → 応用」の順で噛み砕いて紹介します。
+              史料の乏しい古流要素については、伝承の不確かさを明記した上で私見として扱います。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====== 概要 ====== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">ABOUT</div>
+        <h2 class="section-heading">統合剣術とは何か</h2>
+        <p class="section-lead">
+          統合剣術は、北辰一刀流の「切り落とし」を中心軸としつつ、骨盤操作・軸・線の概念を整理し、
+          古流・現代剣道・他武術の知見を横断的に接続する個人的研究体系です。正式な流派ではなく、
+          あくまで一研究者・一武術家としての試行錯誤の記録と位置づけています。
+        </p>
+        <p class="section-lead" style="font-size:0.9rem;">
+          ここで述べる古流技術や歴史的背景は、史料不足や伝承の揺れが大きい部分を含みます。
+          そのため「一般的に語られる説」「現代研究者の見解」「私自身の体感・仮説」を区別しながら記述します。
+          読者の方には、あくまで一つの視点として柔らかく受け取っていただければ幸いです。
+        </p>
+      </div>
+    </section>
+
+    <!-- ====== 原理 ====== -->
+    <section id="principles">
+      <div class="container">
+        <div class="section-title">PRINCIPLES</div>
+        <h2 class="section-heading">大線・小線・芸術・心法の四層構造</h2>
+        <p class="section-lead">
+          稽古の迷子を減らすために、統合剣術ではあらゆる技術を
+          「大線 → 小線 → 芸術 → 心法」の四つのレイヤーに並べ替えます。
+          どの型もこのどこかに位置づけて理解できるようにすることで、
+          一時的な流行や技比べに振り回されず、線の通った上達を目指します。
+        </p>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-tag">LAYER 1</div>
+            <div class="principle-title">大線 – 外側の線</div>
+            <p class="principle-body">
+              金的・喉・手首などを結ぶ「外から見える軌道」。
+              間合・軌道・足さばき・構えの位置関係を整理し、
+              「どこから切り落とせば相手が動けないか」を図として捉えます。
+            </p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-tag">LAYER 2</div>
+            <div class="principle-title">小線 – 内側の線</div>
+            <p class="principle-body">
+              骨盤の縦・横・∞の操作、背骨のしなり、床反力の通し方など、
+              体の内部で起きている小さな線。見えにくいが、威力と制動の決定要素です。
+            </p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-tag">LAYER 3</div>
+            <div class="principle-title">芸術 – 形としての完結</div>
+            <p class="principle-body">
+              一本の攻防が「一枚の絵」や「一句の詩」のように完結している状態。
+              勝ち負けだけでなく、「美しいか」「無駄がないか」を基準に稽古を観察します。
+            </p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-tag">LAYER 4</div>
+            <div class="principle-title">心法 – 知行合一</div>
+            <p class="principle-body">
+              陽明学の「知行合一」を土台に、「こう打つべきだ」という知と、
+              実際の打突・ふるまい（行）を一致させる稽古。
+              相手や状況への責任感を伴った、静かな決意の技法です。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 技法 ====== -->
+    <section id="techniques">
+      <div class="container">
+        <div class="section-title">TECHNIQUES</div>
+        <h2 class="section-heading">技法サンプル – 概念 → 操作 → 効果 → 応用</h2>
+        <p class="section-lead">
+          ここでは代表的な技を、読者がイメージしやすいように
+          「概念 → 操作 → 効果 → 応用」の順番で簡潔に紹介します。
+          実際の詳細な稽古手順は、別途対面稽古や書籍で補完していきます。
+        </p>
+
+        <div class="techniques-grid">
+          <article class="technique-card">
+            <h3 class="technique-name">① 切り落とし・骨盤∞型</h3>
+            <div class="technique-meta">北辰一刀流系 / 中段・上段対応 / 遠間</div>
+            <p class="technique-body">
+              概念：相手の起こりを骨盤の∞運動で受け流しつつ、一拍のうちに中心線を切り落とす。<br />
+              操作：相手の打突線に合わせて骨盤を細かく回し、前脚の踏み出しと同時に∞の一端を切先に集約。<br />
+              効果：相手の力を真正面で受けず、わずかなズレで崩してから打ち落とす。<br />
+              応用：竹刀稽古・木刀形・素手の崩し技へ転用可能。
+            </p>
+            <div class="technique-tags">
+              <span class="chip">大線 × 小線</span>
+              <span class="chip">骨盤操作</span>
+              <span class="chip">起こりを取る</span>
+            </div>
+          </article>
+
+          <article class="technique-card">
+            <h3 class="technique-name">② 受け流し・逆卍</h3>
+            <div class="technique-meta">古流比較 / 横一文字・斜め斬り / 近間</div>
+            <p class="technique-body">
+              概念：卍と逆卍の印をもとに、上半身と下半身を逆方向にねじることで、
+              相手の打突線を外しながら自分の線を通す。<br />
+              操作：骨盤を右に切り、肩線を左へ送るなど、印の組み合わせで身体全体を捻転。<br />
+              効果：小さな捻りで相手の剣線を外しつつ、自分の切先は中心から外れない。<br />
+              応用：居合・抜刀・素手の崩しへの橋渡し。
+            </p>
+            <div class="technique-tags">
+              <span class="chip">身体の捻転</span>
+              <span class="chip">古流比較</span>
+              <span class="chip">守から攻への転換</span>
+            </div>
+          </article>
+
+          <article class="technique-card">
+            <h3 class="technique-name">③ 間合い潰し・歩法統合</h3>
+            <div class="technique-meta">試合・実戦想定 / 近間への移行</div>
+            <p class="technique-body">
+              概念：大股の踏み込みではなく、骨盤操作と小さな歩法の連結で、
+              相手の「安全な遠間」を一気に潰す。<br />
+              操作：足裏全体を使う接地・送り足・綾足などを、骨盤の向きと同期させる。<br />
+              効果：相手が反応した時にはすでに近間に入り込んでいる状態を作る。<br />
+              応用：剣道審査・古流形・他武器術にも転用可能。
+            </p>
+            <div class="technique-tags">
+              <span class="chip">間合管理</span>
+              <span class="chip">歩法</span>
+              <span class="chip">近接戦移行</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 指導者 ====== -->
+    <section id="instructor">
+      <div class="container">
+        <div class="section-title">INSTRUCTOR</div>
+        <h2 class="section-heading">研究・指導のスタンス</h2>
+
+        <div class="instructor">
+          <div class="instructor-card">
+            <div class="instructor-label">FOUNDER / RESEARCHER</div>
+            <div class="instructor-name">菊池 勇気（仮）</div>
+            <div class="instructor-role">精神科看護師 × 剣道家 × 武術研究者</div>
+            <p class="instructor-body">
+              現役の精神科看護師として臨床・訪問看護に従事しながら、
+              剣道・北辰一刀流を軸に各種古流・中国武術・ベトナム武術などを比較研究。
+              「身体操作の精度」と「心の整え方」を分けずに扱うことを目標としています。
+            </p>
+            <ul class="instructor-list">
+              <li>北辰一刀流の技法・史料の再読と、現代稽古への橋渡し</li>
+              <li>骨盤操作と軸の理論を用いた切り落とし・受け流しの再構成</li>
+              <li>精神科看護で得た知見をもとにした、心法・稽古設計の研究</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="section-lead" style="margin-bottom:18px;">
+              指導の場では、「うまく見せる技」よりも
+              「昨日より今日、一本だけ線が通ること」を重視します。
+              強さ・美しさ・安全性・継続性のバランスを取りながら、
+              一人ひとりの生活や仕事とも矛盾しない稽古を設計していきます。
+            </p>
+            <p class="section-lead" style="font-size:0.9rem;">
+              なお、本体系はあくまで個人の研究系統であり、
+              どの流派・団体の公式見解とも異なります。
+              歴史的解釈・技術的な解釈に関しては今後も修正・更新を続けていく予定です。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 連絡 ====== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">CONTACT</div>
+        <h2 class="section-heading">お問い合わせ・今後の予定</h2>
+        <p class="section-lead">
+          稽古会・講座・書籍化などの情報は、今後少しずつ整えていきます。
+          現時点では、本ページは「研究メモの外向け要約」として公開しており、
+          商業的なお申し込みフォームはまだ設置していません。
+        </p>
+
+        <div class="contact-card">
+          <p class="contact-note">
+            連絡を取りたい場合のイメージ：
+            実際のフォームやメールアドレスを置くスペースとしてご利用ください。
+          </p>
+          <div class="contact-row">
+            <div class="input-like">お名前（ハンドルネーム可）</div>
+            <div class="input-like">ご連絡先（メール等）</div>
+          </div>
+          <div class="input-like" style="margin-bottom:10px;">
+            お問い合わせ内容（稽古会・講座・共同研究のご相談など）
+          </div>
+          <button class="btn btn-primary" type="button" disabled>
+            送信（準備中）
+          </button>
+          <p class="contact-hint">
+            ※ 実際の運用時には、この部分をメールフォームや外部サービスに差し替えてください。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> 統合剣術 – Hokushin Integrated Sword Art.</div>
+      <div class="footer-small">
+        本サイトは研究段階の個人プロジェクトです。記載内容は将来、予告なく更新・修正される場合があります。
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 年号を自動更新
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // スマホ用ナビの開閉
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (navToggle && navLinks) {
+      navToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      // リンククリックで自動クローズ
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+        });
+      });
+    }
+
+    // スムーススクロール
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const targetId = link.getAttribute("href").slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({
+            top,
+            behavior: "smooth"
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
